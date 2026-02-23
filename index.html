@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcane Dual</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Opponent Area (Top) -->
+        <div class="player-area opponent-area">
+            <div class="player-info">
+                <div class="player-name">Opponent</div>
+                <div class="player-stats">
+                    <span class="hp">HP: <span id="opponent-hp">20</span></span>
+                    <span class="mana">Mana: <span id="opponent-mana">0</span>/<span id="opponent-max-mana">0</span></span>
+                </div>
+            </div>
+            
+            <div class="battlefield-zones">
+                <div class="deck-zone">
+                    <div class="deck-pile" id="opponent-deck">
+                        <div class="card-back">Deck</div>
+                        <div class="deck-count" id="opponent-deck-count">0</div>
+                    </div>
+                </div>
+                
+                <div class="hand-zone" id="opponent-hand">
+                    <!-- Opponent hand cards (face down) -->
+                </div>
+                
+                <div class="field-zone" id="opponent-field">
+                    <!-- Opponent field cards -->
+                </div>
+                
+                <div class="graveyard-zone">
+                    <div class="graveyard-pile" id="opponent-graveyard">
+                        <div class="graveyard-label">Graveyard</div>
+                        <div class="graveyard-count" id="opponent-graveyard-count">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Info Center -->
+        <div class="game-info">
+            <div class="phase-indicator">
+                <span>Phase: <span id="current-phase">Draw</span></span>
+            </div>
+            <div class="turn-indicator">
+                <span>Turn: <span id="current-turn">1</span></span>
+            </div>
+            <div class="action-buttons">
+                <button id="btn-end-phase" class="game-btn">End Phase</button>
+                <button id="btn-end-turn" class="game-btn">End Turn</button>
+            </div>
+            <div class="game-log" id="game-log">
+                <div class="log-title">Game Log</div>
+                <div class="log-content" id="log-content">
+                    <!-- Log messages -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Player Area (Bottom) -->
+        <div class="player-area player-area-bottom">
+            <div class="battlefield-zones">
+                <div class="deck-zone">
+                    <div class="deck-pile" id="player-deck">
+                        <div class="card-back">Deck</div>
+                        <div class="deck-count" id="player-deck-count">0</div>
+                    </div>
+                </div>
+                
+                <div class="field-zone" id="player-field">
+                    <!-- Player field cards -->
+                </div>
+                
+                <div class="hand-zone" id="player-hand">
+                    <!-- Player hand cards -->
+                </div>
+                
+                <div class="graveyard-zone">
+                    <div class="graveyard-pile" id="player-graveyard">
+                        <div class="graveyard-label">Graveyard</div>
+                        <div class="graveyard-count" id="player-graveyard-count">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="player-info">
+                <div class="player-name">You</div>
+                <div class="player-stats">
+                    <span class="hp">HP: <span id="player-hp">20</span></span>
+                    <span class="mana">Mana: <span id="player-mana">0</span>/<span id="player-max-mana">0</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Preview Modal -->
+    <div class="card-preview-modal" id="card-preview-modal">
+        <div class="card-preview-content">
+            <div class="preview-card">
+                <div class="preview-header">
+                    <span class="preview-name" id="preview-name"></span>
+                    <span class="preview-cost" id="preview-cost"></span>
+                </div>
+                <div class="preview-art" id="preview-art">
+                    <!-- Card art placeholder -->
+                </div>
+                <div class="preview-type" id="preview-type"></div>
+                <div class="preview-stats" id="preview-stats"></div>
+                <div class="preview-effect" id="preview-effect"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cards.js"></script>
+    <script src="engine.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
