@@ -27,6 +27,17 @@
 - Key patterns: Event delegation, element caching, state-driven rendering
 - Integration ready: Expects gameEngine.on() events and cards.js data structure from team
 
+**2025-07-24: UI wired to real game engine**
+- Replaced demo state with real `gameEngine` global connection
+- `updateUI()` now uses engine's `getGameState()` format: `mana` (not currentMana), `turnPhase` (not currentPhase), `turnNumber` (not turn)
+- Hand rendering: player uses `getPlayerHand()` for card data, opponent uses `handSize` count for face-down cards
+- Field rendering accesses `gameEngine.player.board` / `gameEngine.opponent.board` directly
+- Deck/graveyard use `deckSize`/`graveyardSize` counts from `getGameState()`
+- Card click in hand during MAIN phase calls `playCard(player, index, target)` then `resolveStack()`
+- End Phase uses `canAdvancePhase()` + `nextPhase()`; End Turn loops phases until turn number changes
+- DOMContentLoaded polls for `gameEngine` global with 100ms interval (5s timeout) for async script loading
+- Card properties expected: `type` (uppercased category), `cost`, `attack`, `defense`, `art`, `name`, `effect`
+
 ## Team Coordination
 
 **2026-02-23: Sprint completion sync**
@@ -34,3 +45,14 @@
 - Jinx's cards.js exports work with UI card rendering system ✓
 - Ekko's tests all passing - engine mechanics stable ✓
 - UI ready to connect and begin live gameplay testing
+
+**2026-02-23: Integration batch 2 — UI wiring complete**
+- Successfully connected UIController to live gameEngine global
+- State reads: getGameState() for mana/phase/turn, getPlayerHand() for player hand
+- Action handlers: playCard() + resolveStack() on card click, nextPhase() on phase button
+- Board rendering: Direct access to gameEngine.player.board and gameEngine.opponent.board
+- Opponent hand rendered as face-down cards using handSize count
+- Card click validation: Only playable during MAIN phase when it's player's turn
+- DOMContentLoaded polling with 100ms interval ensures async script load tolerance
+- All 35 engine tests still passing — no regressions
+- Ready for gameplay validation and balance testing

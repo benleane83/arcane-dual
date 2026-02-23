@@ -252,3 +252,53 @@ Each player area uses nested grid: deck zone (120px) | hand + field (flex) | gra
 - index.html (created)
 - styles.css (created)
 - ui.js (created)
+
+---
+
+## 2025-07-17: Integration Layer Implementation
+
+**Date:** 2025-07-17  
+**By:** Viktor (Engine Dev)  
+**Status:** Implemented
+
+### What
+Added card adapter, effect parser, and game initialization to bridge cards.js ↔ engine.js ↔ ui.js.
+
+### Key Choices
+
+1. **Card adapter lives in engine.js** — keeps all game logic in one file, no new files needed.
+2. **`adaptCard()` maps** `category→type`, `manaCost→cost`, adds `attack`/`defense` aliases for UI, parses text effects to structured objects.
+3. **`parseEffect()` uses regex** to extract damage/heal/draw/discard/shield from Jinx's text effect strings. Complex effects (keywords, triggers) remain as `effectText` for future implementation.
+4. **`initGame()` auto-runs on DOMContentLoaded** in browser, creates 20-card decks and exposes `window.gameEngine` for UI.
+5. **cards.js uses plain globals** (no ES module exports) with `module.exports` guard for Node.js — same pattern engine.js already uses.
+
+### Impact
+- **Caitlyn (UI):** `window.gameEngine` is available after DOM load. Cards have `type`, `cost`, `attack`, `defense`, `effect`, `effectText`. Call `gameEngine.getGameState()` and `gameEngine.getPlayerHand()`.
+- **Ekko (Tests):** All 35 tests still pass. New functions (`adaptCard`, `parseEffect`, `buildDeck`, `initGame`) are exported on `module.exports` for testing.
+- **Jinx (Cards):** No changes to card data needed. Adapter handles the format translation.
+
+---
+
+## 2025-07-24: UI-Engine Integration Pattern
+
+**Date:** 2025-07-24  
+**Author:** Caitlyn (UI Dev)  
+**Status:** Implemented
+
+### What
+Wired ui.js to the real GameEngine, replacing demo state. The UI now reads live game state and dispatches player actions through the engine API.
+
+### Key Integration Contracts
+
+1. **State format:** UI reads `getGameState()` which returns counts (`handSize`, `deckSize`, `graveyardSize`) not arrays. Actual card arrays come from `getPlayerHand()` and direct `gameEngine.player.board` access.
+
+2. **Card property aliases:** UI expects Viktor's adapted card format with `type` (uppercased), `cost`, `attack`, `defense`, `art`, `name`, `effect`. The `card.type.toLowerCase()` is used for CSS class names.
+
+3. **Action flow:** Card click → `playCard(player, index, target)` → `resolveStack()` → `updateUI()`. Phase/turn buttons use `canAdvancePhase()` + `nextPhase()`.
+
+4. **Global detection:** UI polls for `gameEngine` global on DOMContentLoaded with 100ms interval, 5s timeout. Script load order in index.html is: cards.js → engine.js → ui.js.
+
+### Impact
+- **Viktor:** Engine API surface is now locked — `getGameState()`, `getPlayerHand()`, `playCard()`, `nextPhase()`, `canAdvancePhase()`, `isPlayerTurn()`, `resolveStack()`, plus direct `.player`/`.opponent` access for board arrays.
+- **Jinx:** Adapted cards must have `type`, `cost`, `attack`, `defense`, `art` aliases.
+- **Ekko:** Integration tests can now verify UI-engine round trips.
