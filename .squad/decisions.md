@@ -302,3 +302,32 @@ Wired ui.js to the real GameEngine, replacing demo state. The UI now reads live 
 - **Viktor:** Engine API surface is now locked — `getGameState()`, `getPlayerHand()`, `playCard()`, `nextPhase()`, `canAdvancePhase()`, `isPlayerTurn()`, `resolveStack()`, plus direct `.player`/`.opponent` access for board arrays.
 - **Jinx:** Adapted cards must have `type`, `cost`, `attack`, `defense`, `art` aliases.
 - **Ekko:** Integration tests can now verify UI-engine round trips.
+
+---
+
+## 2025-07-24: Card Preview Interaction Pattern
+
+**Date:** 2025-07-24  
+**By:** Caitlyn (UI Dev)  
+**Status:** Implemented (bugfix 2026-02-23)
+
+### What
+
+Card hover preview now uses 300ms delayed show with transparent modal backdrop, unblocking card clicks.
+
+### Why
+
+The instant preview modal was a full-screen overlay intercepting all click events, making cards unplayable. The delay lets quick clicks register on cards before the preview appears, and `pointer-events: none` on the backdrop ensures clicks always pass through to cards.
+
+### Key Implementation Details
+
+- `showCardPreview()` uses 300ms `setTimeout` before displaying
+- `startHidePreviewTimer()` cancels any pending show timeout
+- CSS: `.card-preview-modal` has `pointer-events: none`; `.card-preview-content` has `pointer-events: auto`
+- Preview text uses `card.effectText` (original human-readable string) not `card.effect` (parsed object)
+
+### Impact
+
+- **Viktor:** No engine changes needed. The `effectText` property on adapted cards is now the canonical display field for UI. Don't rename or remove it.
+- **Jinx:** No card data changes needed.
+- **Ekko:** No test changes needed — all 35 tests still pass.

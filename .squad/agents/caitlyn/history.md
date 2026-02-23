@@ -56,3 +56,17 @@
 - DOMContentLoaded polling with 100ms interval ensures async script load tolerance
 - All 35 engine tests still passing — no regressions
 - Ready for gameplay validation and balance testing
+
+**2025-07-24: Bug fixes — card preview and click interaction**
+- Bug 1: Card preview showed `[object Object]` because `adaptCard()` stores parsed effect object as `effect` and original text as `effectText`. Fixed `showCardPreview()` to use `card.effectText` instead of `card.effect` for display.
+- Bug 2: Card preview modal (full-screen fixed overlay, z-index 1000) appeared instantly on mouseenter, blocking all click events on cards underneath. Two fixes applied:
+  - Added 300ms delay before showing preview (via `showPreviewTimeout`), so quick clicks fire before modal appears
+  - Added `pointer-events: none` to `.card-preview-modal` backdrop so clicks pass through to cards; `pointer-events: auto` on `.card-preview-content` so the preview card itself remains interactive
+  - `startHidePreviewTimer()` now cancels pending show timeout to prevent stale previews
+- Key pattern: Viktor's `adaptCard()` creates dual properties — `effect` (structured object for engine) and `effectText` (human-readable string for UI). Always use `effectText` for display.
+- All 35 tests still passing after fixes
+
+**2026-02-23: Bugfix batch 3 — preview modal refinement**
+- Verified both bugs resolved in integration: effectText displays correctly, no click blocking
+- Updated decision into canonical decisions.md
+- Ready for QA testing on real gameplay scenarios
