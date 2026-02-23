@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "assignments": [
+    {
+      "assignment_id": "arcane-dual-init-2025-01-28",
+      "timestamp": "2025-01-28T00:00:00Z",
+      "universe": "Arcane",
+      "agent_count": 4,
+      "agents": [
+        {"name": "Jinx", "role": "Card Designer"},
+        {"name": "Viktor", "role": "Engine Dev"},
+        {"name": "Caitlyn", "role": "UI Dev"},
+        {"name": "Ekko", "role": "Tester"}
+      ],
+      "rationale": "User-specified Arcane cast for card battling game project"
+    }
+  ]
+}
